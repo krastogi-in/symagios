@@ -6,24 +6,8 @@ This repository is a **POC**. Expect to edit policies, registries, and example p
 
 ## Architecture (short)
 
-```text
-Client (CLI / A2A)
-    │ HTTPS :8443
-    ▼
-Envoy ingress ──JWT──► OPA (roles) ──► agent-gateway | agent-entry (TUS)
-                                              │
-                                              ▼
-                                         Engine workers
-                              (Landlock/seccomp + eBPF + contentguard)
-                              LLM (Claude | OpenCodex) ← Vault api_key
-                                 └ no provider search; model emits WEB_SEARCH JSON
-                              MCP ──► mcp-gateway ──► stub|http|sse|stdio
-                              WEB_SEARCH ──► search-broker ──► Tavily (egress)
-                                              │
-                                    missing MCP / HITL / search down
-                                              ▼
-                                         CLI watch
-```
+<img width="1280" height="720" alt="Figure_1" src="https://github.com/user-attachments/assets/e5d94e91-e978-44e2-865b-40e699360f9b" />
+
 
 Egress (LLM, search, MCP upstreams) goes through Envoy egress + host allowlist + OPA.
 
