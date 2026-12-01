@@ -9,8 +9,6 @@ This repository is a **POC**. Expect to edit policies, registries, and example p
 <img width="1280" height="720" alt="Figure_1" src="https://github.com/user-attachments/assets/e5d94e91-e978-44e2-865b-40e699360f9b" />
 
 
-Egress (LLM, search, MCP upstreams) goes through Envoy egress + host allowlist + OPA.
-
 ## Quick start
 
 ```bash
